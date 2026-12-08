@@ -7,8 +7,8 @@ window.PLAYVAULT_CONFIG = {
 };
 window.pvSupabase = null;
 if (window.supabase && window.PLAYVAULT_CONFIG.SUPABASE_URL.startsWith("https://") &&
-    !window.PLAYVAULT_CONFIG.SUPABASE_URL.includes("YOUR_PROJECT") &&
-    !window.PLAYVAULT_CONFIG.SUPABASE_ANON_KEY.includes("YOUR_SUPABASE")) {
+    !window.PLAYVAULT_CONFIG.SUPABASE_URL.includes("https://brviisjokylvhbrqztyw.supabase.co") &&
+    !window.PLAYVAULT_CONFIG.SUPABASE_ANON_KEY.includes("sb_publishable_N3IOLFZKweZZZtintgUePg_gPbEREsy")) {
   window.pvSupabase = window.supabase.createClient(
     window.PLAYVAULT_CONFIG.SUPABASE_URL,
     window.PLAYVAULT_CONFIG.SUPABASE_ANON_KEY,
