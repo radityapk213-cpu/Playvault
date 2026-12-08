@@ -2,8 +2,8 @@
 // Aman untuk frontend hanya jika RLS sudah aktif dan policy SQL pada schema.sql diterapkan.
 // JANGAN PERNAH menaruh service_role key di file ini.
 window.PLAYVAULT_CONFIG = {
-  SUPABASE_URL: "https://YOUR_PROJECT_ID.supabase.co",
-  SUPABASE_ANON_KEY: "YOUR_SUPABASE_ANON_PUBLIC_KEY"
+  SUPABASE_URL: "https://brviisjokylvhbrqztyw.supabase.co",
+  SUPABASE_ANON_KEY: "sb_publishable_N3IOLFZKweZZZtintgUePg_gPbEREsy"
 };
 window.pvSupabase = null;
 if (window.supabase && window.PLAYVAULT_CONFIG.SUPABASE_URL.startsWith("https://") &&
