@@ -45,8 +45,37 @@
       if(id){const {error}=await db.from("games").update(payload).eq("id",id);if(error)throw error;}
       else {const {data,error}=await db.from("games").insert(payload).select("id").single();if(error)throw error;gameId=data.id;}
       const {error:delError}=await db.from("download_links").delete().eq("game_id",gameId);if(delError)throw delError;
-      if(links.length){const {error:insError}=await db.from("download_links").insert(links.map(l=>({...l,game_id:gameId})));if(insError)throw insError;}
-      message.textContent="Game berhasil disimpan."; resetForm(); await load();
+      
+if(links.length){
+  const {error:insError}=await db
+    .from("download_links")
+    .insert(links.map(l=>({...l,game_id:gameId})));
+
+  if(insError) throw insError;
+}
+
+// Kirim notifikasi hanya saat game baru ditambahkan dan dipublikasikan.
+let telegramNotice = "";
+
+if(!id && payload.is_published){
+  const {data:telegramData,error:telegramError} =
+    await db.functions.invoke("telegram-new-game", {
+      body: { gameId }
+    });
+
+  if(telegramError){
+    telegramNotice = " Game tersimpan, tetapi notifikasi Telegram gagal: " + telegramError.message;
+  } else if(!telegramData?.success){
+    telegramNotice = " Game tersimpan, tetapi Telegram belum berhasil mengirim pesan.";
+  } else {
+    telegramNotice = " Notifikasi Telegram berhasil dikirim!";
+  }
+}
+
+message.textContent = "Game berhasil disimpan." + telegramNotice;
+resetForm();
+await load();
+      
     } catch(err){message.textContent="Gagal menyimpan: "+err.message;}
     finally{$("saveGameBtn").disabled=false;$("saveGameBtn").textContent="Simpan Game";}
   }
