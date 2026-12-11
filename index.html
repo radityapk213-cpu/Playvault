@@ -1,63 +1,288 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="PlayVault Gaming - katalog game, informasi, ulasan, dan tautan unduhan resmi atau yang diizinkan.">
-  <meta name="theme-color" content="#090b12">
-  <title>PlayVault Gaming — Game Library</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="description" content="PlayVault Gaming - Katalog game retro dan modern, informasi game, serta tautan unduhan resmi atau berizin.">
+  <meta name="theme-color" content="#090909">
+
+  <title>PlayVault Gaming — Retro Game Library</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="css/style.css">
+
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="js/config.js"></script>
   <script defer src="js/app.js"></script>
 </head>
+
 <body>
+
+<!-- NAVBAR -->
 <header class="topbar">
-  <a class="brand" href="index.html"><span class="brand-mark">PV</span><span>PLAY<span class="accent">VAULT</span></span></a>
-  <button class="mobile-menu" id="menuToggle" aria-label="Buka menu">☰</button>
-  <nav id="mainNav"><a href="#home">Beranda</a><a href="#catalog">Katalog</a><a href="#popular">Populer</a><a href="#about">Tentang</a><a class="admin-link" href="admin/login.html">Admin</a></nav>
+  <a class="brand" href="index.html">
+    <span class="brand-mark">PV</span>
+    <span>PLAY<span class="accent">VAULT</span></span>
+  </a>
+
+  <button class="mobile-menu" id="menuToggle" aria-label="Buka menu" aria-expanded="false">
+    ☰
+  </button>
+
+  <nav id="mainNav">
+    <a href="#home">Beranda</a>
+    <a href="#catalog">Katalog</a>
+    <a href="#popular">Unggulan</a>
+    <a href="#about">Tentang</a>
+    <a class="admin-link" href="admin/login.html">Admin ↗</a>
+  </nav>
 </header>
+
 <main>
+
+  <!-- HERO -->
   <section class="hero wrap" id="home">
+
     <div class="hero-copy">
-      <span class="eyebrow">YOUR GAMING LIBRARY</span>
-      <h1>Temukan game<br><span class="gradient">favoritmu.</span></h1>
-      <p>Jelajahi katalog game lintas platform, baca detailnya, dan temukan tautan unduhan dari sumber resmi atau yang memiliki izin distribusi.</p>
-      <a class="btn primary" href="#catalog">Jelajahi Katalog <span>→</span></a>
+      <span class="eyebrow">● YOUR ULTIMATE GAME LIBRARY</span>
+
+      <h1>
+        RELIVE THE<br>
+        <span class="gradient">GOLDEN ERA.</span>
+      </h1>
+
+      <p>
+        Temukan kembali koleksi game legendaris.
+        Jelajahi berbagai platform, kenali game favoritmu,
+        dan nikmati pengalaman gaming dalam satu tempat.
+      </p>
+
+      <div class="hero-actions">
+        <a class="btn primary" href="#catalog">
+          Jelajahi Game <span>→</span>
+        </a>
+
+        <a class="btn outline" href="#popular">
+          Game Unggulan
+        </a>
+      </div>
+
+      <div class="hero-stats">
+        <div>
+          <strong>RETRO</strong>
+          <span>MEMORIES</span>
+        </div>
+
+        <div class="stat-divider"></div>
+
+        <div>
+          <strong>CLASSIC</strong>
+          <span>COLLECTION</span>
+        </div>
+
+        <div class="stat-divider"></div>
+
+        <div>
+          <strong>GAMING</strong>
+          <span>FOREVER</span>
+        </div>
+      </div>
     </div>
-    <div class="hero-art"><div class="orb"></div><div class="hero-console">PLAY<br><b>VAULT</b><small>GAME LIBRARY</small></div><div class="float-chip chip-one">✦ GAME COLLECTION</div><div class="float-chip chip-two">PS · PC · MOBILE</div></div>
+
+    <!-- CONSOLE VISUAL -->
+    <div class="hero-art">
+      <div class="orb"></div>
+
+      <div class="console-decoration"></div>
+
+      <div class="hero-console">
+        <div class="console-light"></div>
+
+        <div class="console-logo">
+          <span>PLAY</span>
+          <b>VAULT</b>
+        </div>
+
+        <div class="console-line"></div>
+
+        <small>RETRO GAME LIBRARY</small>
+
+        <div class="controller-symbols">
+          <span>△</span>
+          <span>○</span>
+          <span>×</span>
+          <span>□</span>
+        </div>
+      </div>
+
+      <div class="float-chip chip-one">
+        ★ LEGENDARY GAMES
+      </div>
+
+      <div class="float-chip chip-two">
+        PS1 · PS2 · PSP · PC
+      </div>
+    </div>
+
   </section>
+
+  <!-- CATALOG -->
   <section class="wrap section" id="catalog">
-    <div class="section-head"><div><span class="eyebrow">EXPLORE LIBRARY</span><h2>Katalog Game</h2></div><span class="muted" id="gameCount">Memuat katalog…</span></div>
+
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">EXPLORE THE COLLECTION</span>
+        <h2>Game Library</h2>
+        <p class="section-description">
+          Temukan game favoritmu dari berbagai platform.
+        </p>
+      </div>
+
+      <span class="muted" id="gameCount">
+        Memuat katalog…
+      </span>
+    </div>
+
+    <!-- SEARCH AND FILTER -->
     <div class="toolbar">
-      <input id="searchInput" type="search" placeholder="Cari nama game…" aria-label="Cari game">
-      <select id="platformFilter" aria-label="Filter platform"><option value="">Semua Platform</option><option>PS1</option><option>PS2</option><option>PS3</option><option>PSP</option><option>PC</option><option>Android</option><option>Nintendo</option></select>
-      <select id="sortSelect" aria-label="Urutkan"><option value="newest">Terbaru</option><option value="rating">Rating tertinggi</option><option value="name">Nama A-Z</option></select>
+
+      <input
+        id="searchInput"
+        type="search"
+        placeholder="⌕  Cari nama game..."
+        aria-label="Cari game"
+      >
+
+      <select id="platformFilter" aria-label="Filter platform">
+        <option value="">Semua Platform</option>
+        <option>PS1</option>
+        <option>PS2</option>
+        <option>PS3</option>
+        <option>PSP</option>
+        <option>PC</option>
+        <option>Android</option>
+        <option>Nintendo</option>
+      </select>
+
+      <select id="sortSelect" aria-label="Urutkan game">
+        <option value="newest">Terbaru</option>
+        <option value="rating">Rating tertinggi</option>
+        <option value="name">Nama A-Z</option>
+      </select>
+
     </div>
-    <div class="game-grid" id="gameGrid"><div class="loading">Memuat game dari database…</div></div>
-    <div class="empty hidden" id="emptyState">Game tidak ditemukan. Coba kata kunci lain.</div>
+
+    <!-- GAME GRID -->
+    <div class="game-grid" id="gameGrid">
+      <div class="loading">
+        Memuat game dari database...
+      </div>
+    </div>
+
+    <div class="empty hidden" id="emptyState">
+      Game tidak ditemukan. Coba kata kunci lain.
+    </div>
+
   </section>
-  
-<section class="wrap section" id="popular">
-  <div class="section-head">
-    <div>
-      <span class="eyebrow">HANDPICKED</span>
-      <h2>Game Unggulan</h2>
+
+  <!-- FEATURED GAMES -->
+  <section class="wrap section featured-section" id="popular">
+
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">HANDPICKED COLLECTION</span>
+        <h2>Featured Games</h2>
+        <p class="section-description">
+          Pilihan game unggulan dari PlayVault.
+        </p>
+      </div>
     </div>
-  </div>
 
-  <div class="game-grid" id="popularGrid">
-    <div class="loading">Memuat game unggulan...</div>
-  </div>
+    <div class="game-grid" id="popularGrid">
+      <div class="loading">
+        Memuat game unggulan...
+      </div>
+    </div>
 
-  <div class="empty hidden" id="popularEmpty">
-    Belum ada game unggulan.
-  </div>
-</section>
-</section>
-  <section class="wrap about section" id="about"><span class="eyebrow">ABOUT US</span><h2>Gaming discovery, made simple.</h2><p>PlayVault adalah katalog informasi game. Hak cipta dan merek dagang tetap milik pemilik masing-masing. Kami hanya menampilkan tautan unduhan yang sah dan diizinkan.</p></section>
+    <div class="empty hidden" id="popularEmpty">
+      Belum ada game unggulan.
+    </div>
+
+  </section>
+
+  <!-- ABOUT -->
+  <section class="wrap about section" id="about">
+
+    <span class="eyebrow">ABOUT PLAYVAULT</span>
+
+    <h2>
+      GAMING DISCOVERY.<br>
+      <span class="gradient">MADE SIMPLE.</span>
+    </h2>
+
+    <p>
+      PlayVault adalah katalog informasi game yang dirancang
+      untuk membantu pengunjung menemukan koleksi game dari
+      berbagai platform. Temukan informasi, detail, dan tautan
+      unduhan dari sumber resmi atau yang memiliki izin distribusi.
+    </p>
+
+    <div class="about-label">
+      <span>●</span> BUILT FOR GAMERS
+    </div>
+
+  </section>
+
 </main>
-<footer><div class="wrap footer-inner"><a class="brand" href="#"><span class="brand-mark">PV</span><span>PLAY<span class="accent">VAULT</span></span></a><span>© <span id="year"></span> PlayVault Gaming.</span></div></footer>
-<div class="modal hidden" id="gameModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-backdrop" data-close></div><div class="modal-panel"><button class="modal-close" data-close aria-label="Tutup">×</button><div id="modalBody"></div></div></div>
-</body></html>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap footer-inner">
+
+    <a class="brand" href="#home">
+      <span class="brand-mark">PV</span>
+      <span>PLAY<span class="accent">VAULT</span></span>
+    </a>
+
+    <span>
+      © <span id="year"></span> PlayVault Gaming.
+      All rights reserved.
+    </span>
+
+  </div>
+</footer>
+
+<!-- GAME DETAIL MODAL -->
+<div
+  class="modal hidden"
+  id="gameModal"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="modalTitle"
+>
+  <div class="modal-backdrop" data-close></div>
+
+  <div class="modal-panel">
+
+    <button
+      class="modal-close"
+      data-close
+      aria-label="Tutup detail game"
+    >
+      ×
+    </button>
+
+    <div id="modalBody"></div>
+
+  </div>
+</div>
+
+</body>
+        </html>
+        
