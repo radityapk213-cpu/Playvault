@@ -1269,3 +1269,217 @@ footer {
   }
 
 }
+
+/* =========================================
+   PLAYVAULT PREMIUM INTERACTION V2
+========================================= */
+
+/* CUSTOM SCROLLBAR */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #090909;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #a90008;
+  border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #ff343b;
+}
+
+/* TEXT SELECTION */
+::selection {
+  background: #ed1c24;
+  color: white;
+}
+
+/* HERO ENTRANCE */
+.hero-copy {
+  animation: pvFadeUp .8s ease both;
+}
+
+.hero-art {
+  animation: pvFadeIn 1s ease both;
+}
+
+.hero-console {
+  animation: pvConsoleFloat 5s ease-in-out infinite;
+}
+
+@keyframes pvFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pvFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(.94);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes pvConsoleFloat {
+  0%, 100% {
+    transform: rotate(-7deg) translateY(0);
+  }
+
+  50% {
+    transform: rotate(-5deg) translateY(-10px);
+  }
+}
+
+/* BUTTON EFFECT */
+.btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn.primary::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 70%;
+  height: 100%;
+  transform: skewX(-25deg);
+  background: rgba(255,255,255,.18);
+  transition: left .5s ease;
+}
+
+.btn.primary:hover::before {
+  left: 140%;
+}
+
+/* GAME CARD EFFECT */
+.game-card {
+  position: relative;
+  isolation: isolate;
+}
+
+.game-card::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  border-radius: inherit;
+  opacity: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(237,28,36,.35),
+    transparent 55%
+  );
+  transition: opacity .3s ease;
+}
+
+.game-card:hover::before {
+  opacity: 1;
+}
+
+.game-card:hover .game-info h3 {
+  color: #ff555b;
+}
+
+/* CARD ENTRANCE */
+.game-grid .game-card {
+  animation: pvCardIn .5s ease both;
+}
+
+.game-grid .game-card:nth-child(2) {
+  animation-delay: .05s;
+}
+
+.game-grid .game-card:nth-child(3) {
+  animation-delay: .1s;
+}
+
+.game-grid .game-card:nth-child(4) {
+  animation-delay: .15s;
+}
+
+@keyframes pvCardIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* COVER IMAGE */
+.game-cover img {
+  transition:
+    transform .6s cubic-bezier(.2,.8,.2,1),
+    filter .3s ease;
+}
+
+.game-card:hover .game-cover img {
+  filter: brightness(1.08);
+}
+
+/* FLOATING LABELS */
+.float-chip {
+  transition:
+    transform .3s ease,
+    border-color .3s ease,
+    box-shadow .3s ease;
+}
+
+.float-chip:hover {
+  border-color: #ed1c24;
+  box-shadow: 0 0 20px rgba(237,28,36,.2);
+}
+
+/* INPUT FOCUS */
+.toolbar input:focus,
+.toolbar select:focus {
+  background: #191919;
+  box-shadow: 0 0 0 3px rgba(237,28,36,.12);
+}
+
+/* KEYBOARD ACCESSIBILITY */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid #ff343b;
+  outline-offset: 4px;
+}
+
+/* MODAL */
+.modal-panel {
+  scrollbar-width: thin;
+  scrollbar-color: #a90008 #141414;
+}
+
+/* REDUCE MOTION */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+                   }
+
