@@ -1,3 +1,232 @@
-<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dashboard — PlayVault</title><link rel="stylesheet" href="../css/style.css"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="../js/config.js"></script><script defer src="../js/admin.js"></script></head><body class="admin-body"><header class="topbar"><a class="brand" href="../index.html"><span class="brand-mark">PV</span><span>PLAY<span class="accent">VAULT</span></span></a><div class="admin-actions"><a href="../index.html">Lihat Website</a><button class="btn outline small" id="logoutBtn">Keluar</button></div></header><main class="wrap dashboard"><div class="section-head"><div><span class="eyebrow">CONTROL CENTER</span><h1>Admin Dashboard</h1><p class="muted" id="adminEmail"></p></div></div><div class="stats-grid"><article class="stat-card"><span>Total Game</span><strong id="totalGames">—</strong></article><article class="stat-card"><span>Game Publik</span><strong id="publishedGames">—</strong></article><article class="stat-card"><span>Total Klik Download</span><strong id="totalDownloads">—</strong></article></div>
-<section class="admin-section"><div class="section-head"><h2 id="formHeading">Tambah Game</h2><button class="btn outline small" id="resetFormBtn" type="button">Form Baru</button></div><form id="gameForm" class="admin-form"><input type="hidden" id="gameId"><div class="form-grid"><label>Nama Game *<input id="title" required maxlength="120"></label><label>Slug *<input id="slug" required maxlength="140" placeholder="nama-game"></label><label>Platform *<select id="platform" required><option value="">Pilih platform</option><option>PS1</option><option>PS2</option><option>PS3</option><option>PSP</option><option>PC</option><option>Android</option><option>Nintendo</option></select></label><label>Genre<input id="genre" maxlength="60"></label><label>Tahun Rilis<input id="year" type="number" min="1970" max="2100"></label><label>Rating (0–5)<input id="rating" type="number" min="0" max="5" step=".1"></label><label>Ukuran File<input id="fileSize" placeholder="Contoh: 700 MB"></label><label>Format<input id="fileFormat" placeholder="Contoh: ISO, ZIP, APK"></label><label class="span-two">URL Cover (https://)<input id="coverUrl" type="url" placeholder="https://..."></label><label class="span-two">Deskripsi<textarea id="description" rows="4"></textarea></label><label class="span-two">Panduan / Catatan<textarea id="instructions" rows="3"></textarea></label></div><div class="check-row"><label class="check-label"><input id="isPublished" type="checkbox" checked> Publikasikan game</label><label class="check-label"><input id="isFeatured" type="checkbox"> Game unggulan</label></div><div class="download-editor"><div class="section-head"><h3>Tautan Download</h3><button class="btn outline small" type="button" id="addLinkBtn">+ Tambah tautan</button></div><p class="muted tiny">Tambahkan hanya file yang boleh didistribusikan atau halaman unduhan resmi/berizin.</p><div id="downloadLinks"></div></div><div class="form-actions"><button class="btn primary" type="submit" id="saveGameBtn">Simpan Game</button><span class="form-message" id="formMessage" role="status"></span></div></form></section>
-<section class="admin-section"><div class="section-head"><h2>Daftar Game</h2><input id="adminSearch" class="search-small" placeholder="Cari game…"></div><div class="table-wrap"><table><thead><tr><th>Game</th><th>Platform</th><th>Status</th><th>Download</th><th>Aksi</th></tr></thead><tbody id="adminGameRows"><tr><td colspan="5">Memuat data…</td></tr></tbody></table></div></section></main></body></html>
+
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Dashboard — PlayVault</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../js/config.js"></script>
+  <script defer src="../js/admin.js"></script>
+  <style>
+    .cover-upload {
+      display: grid;
+      gap: 12px;
+      padding: 16px;
+      border: 1px dashed #777;
+      border-radius: 12px;
+    }
+    .cover-preview {
+      width: 150px;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      border-radius: 10px;
+      background: #171d2d;
+      display: none;
+    }
+    .cover-preview.visible {
+      display: block;
+    }
+    .upload-hint {
+      font-size: 12px;
+      opacity: .7;
+    }
+  </style>
+</head>
+
+<body class="admin-body">
+
+<header class="topbar">
+  <a class="brand" href="../index.html">
+    <span class="brand-mark">PV</span>
+    <span>PLAY<span class="accent">VAULT</span></span>
+  </a>
+  <div class="admin-actions">
+    <a href="../index.html">Lihat Website</a>
+    <button class="btn outline small" id="logoutBtn">Keluar</button>
+  </div>
+</header>
+
+<main class="wrap dashboard">
+
+  <div class="section-head">
+    <div>
+      <span class="eyebrow">CONTROL CENTER</span>
+      <h1>Admin Dashboard</h1>
+      <p class="muted" id="adminEmail"></p>
+    </div>
+  </div>
+
+  <div class="stats-grid">
+    <article class="stat-card">
+      <span>Total Game</span>
+      <strong id="totalGames">—</strong>
+    </article>
+    <article class="stat-card">
+      <span>Game Publik</span>
+      <strong id="publishedGames">—</strong>
+    </article>
+    <article class="stat-card">
+      <span>Total Klik Download</span>
+      <strong id="totalDownloads">—</strong>
+    </article>
+  </div>
+
+  <section class="admin-section">
+
+    <div class="section-head">
+      <h2 id="formHeading">Tambah Game</h2>
+      <button class="btn outline small" id="resetFormBtn" type="button">
+        Form Baru
+      </button>
+    </div>
+
+    <form id="gameForm" class="admin-form">
+      <input type="hidden" id="gameId">
+
+      <div class="form-grid">
+
+        <label>Nama Game *
+          <input id="title" required maxlength="120">
+        </label>
+
+        <label>Slug *
+          <input id="slug" required maxlength="140" placeholder="nama-game">
+        </label>
+
+        <label>Platform *
+          <select id="platform" required>
+            <option value="">Pilih platform</option>
+            <option>PS1</option>
+            <option>PS2</option>
+            <option>PS3</option>
+            <option>PSP</option>
+            <option>PC</option>
+            <option>Android</option>
+            <option>Nintendo</option>
+          </select>
+        </label>
+
+        <label>Genre
+          <input id="genre" maxlength="60">
+        </label>
+
+        <label>Tahun Rilis
+          <input id="year" type="number" min="1970" max="2100">
+        </label>
+
+        <label>Rating (0–5)
+          <input id="rating" type="number" min="0" max="5" step=".1">
+        </label>
+
+        <label>Ukuran File
+          <input id="fileSize" placeholder="Contoh: 700 MB">
+        </label>
+
+        <label>Format
+          <input id="fileFormat" placeholder="Contoh: ISO, ZIP, APK">
+        </label>
+
+        <div class="span-two">
+          <label for="coverFile">Cover Game (Pilih dari HP)</label>
+
+          <div class="cover-upload">
+            <input
+              type="file"
+              id="coverFile"
+              accept="image/jpeg,image/png,image/webp"
+            >
+
+            <img
+              id="coverPreview"
+              class="cover-preview"
+              alt="Preview cover game"
+            >
+
+            <span class="upload-hint">
+              JPG, PNG, atau WebP. Maksimal 5 MB.
+              Gambar lama tetap digunakan jika tidak memilih gambar baru.
+            </span>
+          </div>
+        </div>
+
+        <label class="span-two">Deskripsi
+          <textarea id="description" rows="4"></textarea>
+        </label>
+
+        <label class="span-two">Panduan / Catatan
+          <textarea id="instructions" rows="3"></textarea>
+        </label>
+
+      </div>
+
+      <div class="check-row">
+        <label class="check-label">
+          <input id="isPublished" type="checkbox" checked>
+          Publikasikan game
+        </label>
+
+        <label class="check-label">
+          <input id="isFeatured" type="checkbox">
+          Game unggulan
+        </label>
+      </div>
+
+      <div class="download-editor">
+        <div class="section-head">
+          <h3>Tautan Download</h3>
+          <button class="btn outline small" type="button" id="addLinkBtn">
+            + Tambah tautan
+          </button>
+        </div>
+
+        <p class="muted tiny">
+          Tambahkan hanya file yang boleh didistribusikan atau halaman unduhan resmi/berizin.
+        </p>
+
+        <div id="downloadLinks"></div>
+      </div>
+
+      <div class="form-actions">
+        <button class="btn primary" type="submit" id="saveGameBtn">
+          Simpan Game
+        </button>
+        <span class="form-message" id="formMessage" role="status"></span>
+      </div>
+
+    </form>
+  </section>
+
+  <section class="admin-section">
+    <div class="section-head">
+      <h2>Daftar Game</h2>
+      <input id="adminSearch" class="search-small" placeholder="Cari game…">
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Game</th>
+            <th>Platform</th>
+            <th>Status</th>
+            <th>Download</th>
+            <th>Aksi</th>
+          </tr>
+        </thead>
+
+        <tbody id="adminGameRows">
+          <tr>
+            <td colspan="5">Memuat data…</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</main>
+
+</body>
+  </html>
+  
