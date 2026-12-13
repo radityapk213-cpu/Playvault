@@ -1481,5 +1481,13 @@ select:focus-visible {
     scroll-behavior: auto !important;
     transition-duration: .01ms !important;
   }
+   .adsterra-native {
+  width: 100%;
+  max-width: 100%;
+  margin: 25px auto;
+  padding: 10px;
+  text-align: center;
+  overflow: hidden;
+   }
                    }
 
